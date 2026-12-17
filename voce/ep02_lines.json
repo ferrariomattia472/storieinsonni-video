@@ -1,0 +1,100 @@
+{
+ "0": {
+  "scene": 1,
+  "who": "N",
+  "text": "Sotto il letto, due occhi lo fissavano nel buio.",
+  "dur": 3.5068333333333332,
+  "chars": 48
+ },
+ "1": {
+  "scene": 2,
+  "who": "N",
+  "text": "Marco non riusciva a muoversi. Neanche a respirare.",
+  "dur": 3.3510416666666667,
+  "chars": 51
+ },
+ "2": {
+  "scene": 3,
+  "who": "N",
+  "text": "Il telefono vibrò di nuovo.",
+  "dur": 1.7499583333333333,
+  "chars": 27
+ },
+ "3": {
+  "scene": 4,
+  "who": "N",
+  "text": "Le dita gli tremavano.",
+  "dur": 1.377,
+  "chars": 22
+ },
+ "4": {
+  "scene": 4,
+  "who": "R",
+  "text": "Cosa vuoi da me?",
+  "dur": 1.1154583333333334,
+  "chars": 16
+ },
+ "5": {
+  "scene": 5,
+  "who": "N",
+  "text": "La risposta arrivò subito.",
+  "dur": 1.80925,
+  "chars": 26
+ },
+ "6": {
+  "scene": 6,
+  "who": "N",
+  "text": "Marco saltò giù dal letto e accese la luce.",
+  "dur": 2.9150416666666668,
+  "chars": 43
+ },
+ "7": {
+  "scene": 7,
+  "who": "N",
+  "text": "Sotto il letto non c'era nessuno.",
+  "dur": 2.3604583333333333,
+  "chars": 33
+ },
+ "8": {
+  "scene": 7,
+  "who": "N",
+  "text": "Tirò un sospiro di sollievo.",
+  "dur": 2.6717916666666666,
+  "chars": 28
+ },
+ "9": {
+  "scene": 8,
+  "who": "N",
+  "text": "Poi si voltò verso il letto.",
+  "dur": 1.9590416666666666,
+  "chars": 28
+ },
+ "10": {
+  "scene": 8,
+  "who": "N",
+  "text": "Sotto le coperte, qualcuno stava dormendo.",
+  "dur": 3.116416666666667,
+  "chars": 42
+ },
+ "11": {
+  "scene": 9,
+  "who": "R",
+  "text": "Ma... quello sono io.",
+  "dur": 2.104041666666667,
+  "chars": 21
+ },
+ "12": {
+  "scene": 10,
+  "who": "N",
+  "text": "Il telefono si illuminò un'ultima volta.",
+  "dur": 2.573916666666667,
+  "chars": 40
+ },
+ "13": {
+  "scene": 11,
+  "who": "N",
+  "text": "Poi la luce si spense.",
+  "dur": 1.9199166666666667,
+  "chars": 22
+ }
+}
