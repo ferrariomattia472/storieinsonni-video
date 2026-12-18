@@ -1,0 +1,107 @@
+{
+ "0": {
+  "scene": 1,
+  "who": "N",
+  "text": "Marco aprì gli occhi. Intorno a lui, solo buio.",
+  "dur": 3.2115833333333335,
+  "chars": 47
+ },
+ "1": {
+  "scene": 1,
+  "who": "N",
+  "text": "Sopra la sua faccia c'era la rete del materasso.",
+  "dur": 3.1095,
+  "chars": 48
+ },
+ "2": {
+  "scene": 2,
+  "who": "R",
+  "text": "Sono... sotto il letto?",
+  "dur": 1.6904166666666667,
+  "chars": 23
+ },
+ "3": {
+  "scene": 3,
+  "who": "N",
+  "text": "Al mattino, l'altro Marco si alzò.",
+  "dur": 2.5319583333333333,
+  "chars": 34
+ },
+ "4": {
+  "scene": 4,
+  "who": "N",
+  "text": "Si guardò allo specchio e sorrise.",
+  "dur": 2.36,
+  "chars": 34
+ },
+ "5": {
+  "scene": 4,
+  "who": "N",
+  "text": "Un sorriso un po' troppo largo.",
+  "dur": 1.9519583333333332,
+  "chars": 31
+ },
+ "6": {
+  "scene": 5,
+  "who": "N",
+  "text": "Poi salutò la mamma e andò a scuola.",
+  "dur": 2.3542916666666667,
+  "chars": 36
+ },
+ "7": {
+  "scene": 5,
+  "who": "N",
+  "text": "Nessuno si accorse di niente.",
+  "dur": 1.7364583333333334,
+  "chars": 29
+ },
+ "8": {
+  "scene": 6,
+  "who": "N",
+  "text": "Marco provò a strisciare fuori.",
+  "dur": 2.065958333333333,
+  "chars": 31
+ },
+ "9": {
+  "scene": 6,
+  "who": "N",
+  "text": "Ma al bordo del letto c'era come un vetro.",
+  "dur": 2.6353333333333335,
+  "chars": 42
+ },
+ "10": {
+  "scene": 7,
+  "who": "R",
+  "text": "Fatemi uscire!",
+  "dur": 1.150625,
+  "chars": 14
+ },
+ "11": {
+  "scene": 8,
+  "who": "N",
+  "text": "Alle tre e diciassette, il telefono si illuminò.",
+  "dur": 3.3040416666666665,
+  "chars": 48
+ },
+ "12": {
+  "scene": 9,
+  "who": "N",
+  "text": "Un messaggio dal suo stesso numero.",
+  "dur": 2.2322083333333333,
+  "chars": 35
+ },
+ "13": {
+  "scene": 10,
+  "who": "N",
+  "text": "Poi, nel buio, una mano gli toccò la spalla.",
+  "dur": 3.909291666666667,
+  "chars": 44
+ },
+ "14": {
+  "scene": 11,
+  "who": "N",
+  "text": "Qualcun altro era lì sotto da molto più tempo.",
+  "dur": 3.616041666666667,
+  "chars": 46
+ }
+}
