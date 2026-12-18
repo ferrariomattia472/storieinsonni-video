@@ -1,12 +1,16 @@
 {
   "serie": "3:17",
   "episodi_totali": 5,
-  "pubblicati": [1],
-  "pronto_da_pubblicare": {
-    "episodio": 2,
-    "file": "video/ep02_317_parte2.mp4",
-    "titolo_youtube": "Chi c'era sotto il letto? 😨 (3:17 – Parte 2)",
-    "descrizione_youtube": "Chi c'era sotto il letto? 😨 Parte 2 di \"3:17\".\nParte 3 domani. Iscriviti per non perderla.\n\n#storie #storiedipaura #horror #creepy #shorts",
-    "didascalia_instagram_tiktok": "Chi c'era sotto il letto? 😨 Parte 2 di \"3:17\"\n\n#storie #storiedipaura #horror #creepy #perte"
+  "pubblicati": [
+    1,
+    2
+  ],
+  "pronto_da_pubblicare": null,
+  "link_pubblicati": {
+    "2": {
+      "youtube": "https://www.youtube.com/watch?v=Yu2-VNaFTEc",
+      "instagram_media_id": "17956378710049154",
+      "data": "2026-12-18"
+    }
   }
 }
