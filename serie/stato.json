@@ -3,20 +3,27 @@
   "episodi_totali": 5,
   "pubblicati": [
     1,
-    2
+    2,
+    3
   ],
-  "pronto_da_pubblicare": {
-    "episodio": 3,
-    "file": "video/ep03_317_parte3.mp4",
-    "titolo_youtube": "Intrappolato sotto il letto 😱 (3:17 – Parte 3)",
-    "descrizione_youtube": "Intrappolato sotto il letto 😱 Parte 3 di \"3:17\".\nParte 4 domani. Iscriviti per non perderla.\n\n#storie #storiedipaura #horror #creepy #shorts",
-    "didascalia_instagram_tiktok": "Intrappolato sotto il letto 😱 Parte 3 di \"3:17\"\n\n#storie #storiedipaura #horror #creepy #perte"
-  },
+  "pronto_da_pubblicare": null,
   "link_pubblicati": {
     "2": {
       "youtube": "https://www.youtube.com/watch?v=Yu2-VNaFTEc",
       "instagram_media_id": "17956378710049154",
       "data": "2026-12-18"
+    },
+    "3": {
+      "youtube": "https://www.youtube.com/watch?v=RNtjWLr3wBg",
+      "instagram_media_id": "18109180304455866",
+      "data": "2026-12-19"
     }
+  },
+  "ultimo_pubblicato": {
+    "episodio": 3,
+    "file": "video/ep03_317_parte3.mp4",
+    "titolo_youtube": "Intrappolato sotto il letto 😱 (3:17 – Parte 3)",
+    "descrizione_youtube": "Intrappolato sotto il letto 😱 Parte 3 di \"3:17\".\nParte 4 domani. Iscriviti per non perderla.\n\n#storie #storiedipaura #horror #creepy #shorts",
+    "didascalia_instagram_tiktok": "Intrappolato sotto il letto 😱 Parte 3 di \"3:17\"\n\n#storie #storiedipaura #horror #creepy #perte"
   }
 }
