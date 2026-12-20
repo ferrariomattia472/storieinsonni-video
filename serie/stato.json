@@ -4,15 +4,10 @@
   "pubblicati": [
     1,
     2,
-    3
+    3,
+    4
   ],
-  "pronto_da_pubblicare": {
-    "episodio": 4,
-    "file": "video/ep04_317_parte4.mp4",
-    "titolo_youtube": "I nomi incisi sotto il letto 😱 (3:17 – Parte 4)",
-    "descrizione_youtube": "I nomi incisi sotto il letto 😱 Parte 4 di \"3:17\".\nParte 5 domani: il finale. Iscriviti per non perderlo.\n\n#storie #storiedipaura #horror #creepy #shorts",
-    "didascalia_instagram_tiktok": "I nomi incisi sotto il letto 😱 Parte 4 di \"3:17\". Domani il finale.\n\n#storie #storiedipaura #horror #creepy #perte"
-  },
+  "pronto_da_pubblicare": null,
   "link_pubblicati": {
     "2": {
       "youtube": "https://www.youtube.com/watch?v=Yu2-VNaFTEc",
@@ -23,13 +18,18 @@
       "youtube": "https://www.youtube.com/watch?v=RNtjWLr3wBg",
       "instagram_media_id": "18109180304455866",
       "data": "2026-12-19"
+    },
+    "4": {
+      "youtube": "https://www.youtube.com/watch?v=xsNIfaBnfKA",
+      "instagram_media_id": "18079150928783814",
+      "data": "2026-12-20"
     }
   },
   "ultimo_pubblicato": {
-    "episodio": 3,
-    "file": "video/ep03_317_parte3.mp4",
-    "titolo_youtube": "Intrappolato sotto il letto 😱 (3:17 – Parte 3)",
-    "descrizione_youtube": "Intrappolato sotto il letto 😱 Parte 3 di \"3:17\".\nParte 4 domani. Iscriviti per non perderla.\n\n#storie #storiedipaura #horror #creepy #shorts",
-    "didascalia_instagram_tiktok": "Intrappolato sotto il letto 😱 Parte 3 di \"3:17\"\n\n#storie #storiedipaura #horror #creepy #perte"
+    "episodio": 4,
+    "file": "video/ep04_317_parte4.mp4",
+    "titolo_youtube": "I nomi incisi sotto il letto 😱 (3:17 – Parte 4)",
+    "descrizione_youtube": "I nomi incisi sotto il letto 😱 Parte 4 di \"3:17\".\nParte 5 domani: il finale. Iscriviti per non perderlo.\n\n#storie #storiedipaura #horror #creepy #shorts",
+    "didascalia_instagram_tiktok": "I nomi incisi sotto il letto 😱 Parte 4 di \"3:17\". Domani il finale.\n\n#storie #storiedipaura #horror #creepy #perte"
   }
 }
