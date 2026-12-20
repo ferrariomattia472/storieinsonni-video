@@ -1,0 +1,107 @@
+{
+ "0": {
+  "scene": 1,
+  "who": "G",
+  "text": "C'è un solo modo. Far rispondere qualcun altro.",
+  "dur": 2.84,
+  "chars": 47
+ },
+ "1": {
+  "scene": 2,
+  "who": "G",
+  "text": "Alle tre e diciassette, scrivi a un numero a caso.",
+  "dur": 3.899375,
+  "chars": 50
+ },
+ "2": {
+  "scene": 2,
+  "who": "G",
+  "text": "Se risponde, prende il tuo posto.",
+  "dur": 2.1906666666666665,
+  "chars": 33
+ },
+ "3": {
+  "scene": 3,
+  "who": "N",
+  "text": "Marco guardò il telefono. Bastava un messaggio.",
+  "dur": 2.77925,
+  "chars": 47
+ },
+ "4": {
+  "scene": 4,
+  "who": "R",
+  "text": "Non posso farlo a qualcun altro.",
+  "dur": 2.2365,
+  "chars": 32
+ },
+ "5": {
+  "scene": 5,
+  "who": "G",
+  "text": "Io l'ho fatto. Una volta sola.",
+  "dur": 2.944625,
+  "chars": 30
+ },
+ "6": {
+  "scene": 6,
+  "who": "N",
+  "text": "Quarantuno notti fa, il primo messaggio era suo.",
+  "dur": 3.0592083333333333,
+  "chars": 48
+ },
+ "7": {
+  "scene": 7,
+  "who": "R",
+  "text": "Allora finisce con me.",
+  "dur": 1.3701666666666668,
+  "chars": 22
+ },
+ "8": {
+  "scene": 8,
+  "who": "N",
+  "text": "Marco spense il telefono.",
+  "dur": 1.8023333333333333,
+  "chars": 25
+ },
+ "9": {
+  "scene": 9,
+  "who": "N",
+  "text": "Solo buio e silenzio.",
+  "dur": 1.76,
+  "chars": 21
+ },
+ "10": {
+  "scene": 9,
+  "who": "N",
+  "text": "Per un attimo, sembrò la scelta giusta.",
+  "dur": 2.5545,
+  "chars": 39
+ },
+ "11": {
+  "scene": 10,
+  "who": "N",
+  "text": "Poi lo schermo si riaccese da solo.",
+  "dur": 2.172416666666667,
+  "chars": 35
+ },
+ "12": {
+  "scene": 10,
+  "who": "N",
+  "text": "Erano le tre e diciassette.",
+  "dur": 1.9377083333333334,
+  "chars": 27
+ },
+ "13": {
+  "scene": 11,
+  "who": "N",
+  "text": "Stava scrivendo a un contatto salvato come Tu.",
+  "dur": 2.801458333333333,
+  "chars": 46
+ },
+ "14": {
+  "scene": 12,
+  "who": "N",
+  "text": "Sei sveglio?",
+  "dur": 1.0717083333333333,
+  "chars": 12
+ }
+}
