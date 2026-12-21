@@ -5,7 +5,9 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 FPS = 24; W, H = 1080, 1920; SR = 44100
 BASE = "/home/claude/wifi"
-tl = json.load(open(f"{BASE}/timeline.json"))
+_tj = json.load(open(f"{BASE}/timeline.json"))
+VOICE = _tj.get("voice") if isinstance(_tj, dict) else None
+tl = _tj["shots"] if isinstance(_tj, dict) else _tj
 TOTAL = tl[-1]["f1"]
 FONT = f"{BASE}/fonts/LuckiestGuy-Regular.ttf"
 OUT = sys.argv[1] if len(sys.argv) > 1 else f"{BASE}/wifi.mp4"
@@ -25,7 +27,13 @@ ONO = [
 ]
 def ev(i, frac):  # frazione dello shot -> secondi relativi
     return tl[i]["N"] * frac / FPS
-EVT = {3: ev(3, 0.35), 4: ev(4, 0.26), 8: ev(8, 0.7), 9: ev(9, 0.3), 15: ev(15, 0.15), 20: tl[20]["dur"] - 0.2, 27: ev(27, 0.55)}
+# ancore: (frazione nel render originale, ("s"|"e", indice parola)) -> il momento cade esattamente su quella parola
+ANCH = {3: (0.35, ("s", 3)), 4: (0.26, ("s", 1)), 8: (0.70, ("e", -1)), 9: (0.30, ("s", 2)), 27: (0.55, ("e", 3))}
+def anchor_t(i):
+    f_old, (se, wi) = ANCH[i]; w = tl[i]["words"][wi]
+    return w[1] if se == "s" else w[2]
+EVT = {i: anchor_t(i) for i in ANCH}
+EVT.update({15: ev(15, 0.15), 20: tl[20]["dur"] - 0.2})
 
 # ------------------------------------------------------------- sottotitoli a blocchi
 def chunks(line):
@@ -208,11 +216,14 @@ def build_audio(path, t0=0.0, t1=None):
     dur = TOTAL / FPS
     mix = np.zeros(int(dur * SR) + SR)
     voice = np.zeros_like(mix)
-    for o in tl:
-        a, sr = sf.read(o["wav"]); a = a.astype(np.float32)
-        if a.ndim > 1: a = a.mean(1)
-        a = librosa.resample(a, orig_sr=sr, target_sr=SR)
-        s = int(o["start"] * SR); voice[s:s + len(a)] += a
+    if VOICE:
+        a, _ = librosa.load(VOICE, sr=SR, mono=True); voice[:len(a)] += a[:len(voice)]
+    else:
+        for o in tl:
+            a, sr = sf.read(o["wav"]); a = a.astype(np.float32)
+            if a.ndim > 1: a = a.mean(1)
+            a = librosa.resample(a, orig_sr=sr, target_sr=SR)
+            s = int(o["start"] * SR); voice[s:s + len(a)] += a
     voice /= np.abs(voice).max() + 1e-9
     fx = np.zeros_like(mix)
     for (i, t, name) in SFX:
@@ -236,8 +247,18 @@ def build_audio(path, t0=0.0, t1=None):
     sf.write(path, mix[s0:s1], SR)
 
 # ------------------------------------------------------------- video
+_NOLD = {}
 def frame_for(o, k):
-    p = f"{BASE}/frames/L{o['i']:02d}/f{k + 1:04d}.png"
+    i = o["i"]; d = f"{BASE}/frames/L{i:02d}"
+    if i not in _NOLD: _NOLD[i] = len([f for f in os.listdir(d) if f.endswith(".png")]) if os.path.isdir(d) else 1
+    n_old, N = _NOLD[i], o["N"]
+    u = k / max(1, N - 1)
+    if i in ANCH:  # rimappatura a tratti: l'evento del render cade sulla parola giusta
+        fa = ANCH[i][0]; ua = min(0.95, max(0.05, EVT[i] * FPS / max(1, N - 1)))
+        fo = fa * u / ua if u < ua else fa + (1 - fa) * (u - ua) / (1 - ua)
+    else:
+        fo = u
+    p = f"{d}/f{int(round(fo * (n_old - 1))) + 1:04d}.png"
     if not os.path.exists(p):
         alt = f"{BASE}/stills/L{o['i']:02d}_024.png"
         p = alt if os.path.exists(alt) else None
