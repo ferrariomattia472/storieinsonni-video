@@ -8,6 +8,7 @@ BASE = "/home/claude/wifi"
 _tj = json.load(open(f"{BASE}/timeline.json"))
 VOICE = _tj.get("voice") if isinstance(_tj, dict) else None
 tl = _tj["shots"] if isinstance(_tj, dict) else _tj
+TL = {o["i"]: o for o in tl}
 TOTAL = tl[-1]["f1"]
 FONT = f"{BASE}/fonts/LuckiestGuy-Regular.ttf"
 OUT = sys.argv[1] if len(sys.argv) > 1 else f"{BASE}/wifi.mp4"
@@ -24,16 +25,17 @@ ONO = [
     (16, 0.0, "OOOOH!", CYA), (17, 0.3, "KA-CHING!", YEL), (18, 0.0, "MILIARDI!", GRN), (19, 0.0, "DRIIIN!", YEL),
     (20, None, "CLICK.", WHT), (21, 0.0, "TU-TU-TUUU!", YEL), (22, 0.0, "CARICAMENTO...", WHT), (23, 0.3, "TADAAA!", CYA),
     (24, 0.0, "EVVIVA!", YEL), (25, 0.0, "30 ANNI DOPO", WHT), (27, None, "NOOOOO!", RED),
+    (28, 0.0, "TONF!", YEL), (29, 0.2, "MIAO MIAO!", CYA), (30, 0.0, "TUUUUT!", WHT), (31, 0.0, "LEGGE NUMERO 1", YEL), (32, 0.2, "CAPOLAVORO!", CYA),
 ]
 def ev(i, frac):  # frazione dello shot -> secondi relativi
-    return tl[i]["N"] * frac / FPS
+    return TL[i]["N"] * frac / FPS
 # ancore: (frazione nel render originale, ("s"|"e", indice parola)) -> il momento cade esattamente su quella parola
 ANCH = {3: (0.35, ("s", 3)), 4: (0.26, ("s", 1)), 8: (0.70, ("e", -1)), 9: (0.30, ("s", 2)), 27: (0.55, ("e", 3))}
 def anchor_t(i):
-    f_old, (se, wi) = ANCH[i]; w = tl[i]["words"][wi]
+    f_old, (se, wi) = ANCH[i]; w = TL[i]["words"][wi]
     return w[1] if se == "s" else w[2]
 EVT = {i: anchor_t(i) for i in ANCH}
-EVT.update({15: ev(15, 0.15), 20: tl[20]["dur"] - 0.2})
+EVT.update({15: ev(15, 0.15), 20: TL[20]["dur"] - 0.2})
 
 # ------------------------------------------------------------- sottotitoli a blocchi
 def chunks(line):
@@ -163,6 +165,9 @@ def sfx(name):
         d = 0.6; n = int(d * SR); return tone(np.linspace(300, 700, n) + 40 * np.sin(np.arange(n) / SR * 2 * np.pi * 40), d, "saw") * env(n, 0.02, 0.4) * 0.08
     if name == "swish":
         return bp(noise(0.25), 1500, 6000) * np.sin(np.linspace(0, np.pi, int(0.25 * SR))) * 0.3
+    if name == "horn":
+        d = 0.9; n = int(d * SR); x = sum(tone(110 * h, d, "saw") / h for h in (1, 2, 3)) * env(n, 0.03) * np.linspace(1, 0.6, n)
+        return lp(x, 1200) * 0.3
     if name == "scratch":
         d = 0.45; n = int(d * SR); return bp(noise(d), 800, 3000) * np.abs(np.sin(np.linspace(0, 3 * np.pi, n))) * 0.5
     raise ValueError(name)
@@ -173,8 +178,9 @@ SFX = [  # (riga, secondo relativo, nome)
     (9, EVT[9], "thud"), (9, EVT[9] + 0.05, "slide_up"), (11, 0.0, "zap"), (12, 0.0, "whoosh"),
     (13, 0.0, "fall"), (14, 0.0, "boom"), (15, 0.25, "ding"), (15, 0.42, "ding"), (15, 0.59, "ding"), (15, 0.76, "ding"), (15, 0.93, "ding"),
     (16, 0.0, "murmur"), (17, 0.3, "register"), (17, 0.4, "coins"), (18, 0.0, "coins"), (19, 0.0, "ring"),
-    (20, tl[20]["dur"] - 0.25, "click"), (20, tl[20]["dur"] - 0.1, "busy"), (21, 0.0, "fanfare"), (22, 0.1, "error"),
+    (20, TL[20]["dur"] - 0.25, "click"), (20, TL[20]["dur"] - 0.1, "busy"), (21, 0.0, "fanfare"), (22, 0.1, "error"),
     (23, 0.2, "choir"), (24, 0.0, "fanfare"), (24, 0.2, "cheer"), (25, 0.0, "swish"), (27, EVT[27], "scratch"),
+    (28, 0.0, "thud"), (28, 0.05, "boom"), (29, 0.2, "coins"), (30, 0.0, "horn"), (31, 0.0, "fanfare"), (32, 0.2, "choir"),
 ]
 
 def music(dur):
@@ -227,11 +233,11 @@ def build_audio(path, t0=0.0, t1=None):
     voice /= np.abs(voice).max() + 1e-9
     fx = np.zeros_like(mix)
     for (i, t, name) in SFX:
-        s = int((tl[i]["start"] + t) * SR); x = sfx(name); fx[s:s + len(x)] += x[:len(fx) - s]
+        s = int((TL[i]["start"] + t) * SR); x = sfx(name); fx[s:s + len(x)] += x[:len(fx) - s]
     m = music(dur); mus = np.zeros_like(mix); mus[:len(m)] = m
     mus /= np.abs(mus).max() + 1e-9
     # stop della musica sull'ultimo urlo (effetto disco che si ferma)
-    s_stop = int((tl[27]["start"] + EVT[27]) * SR); mus[s_stop:] *= np.exp(-np.arange(len(mus) - s_stop) / (0.05 * SR))
+    s_stop = int((TL[27]["start"] + EVT[27]) * SR); mus[s_stop:] *= np.exp(-np.arange(len(mus) - s_stop) / (0.05 * SR))
     # ducking leggero sotto la voce
     envv = np.convolve(np.abs(voice), np.ones(2205) / 2205, mode="same")
     duck = 1 - 0.45 * np.clip(envv / (envv.max() * 0.25 + 1e-9), 0, 1)

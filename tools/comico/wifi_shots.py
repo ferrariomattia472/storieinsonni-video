@@ -548,7 +548,110 @@ def L27(N):  # Il Wi-Fi non va.
     cam_move(c, t, [(1, N, (0, 0.2, 2.05), (0, 0.6, 2.05), (0, 2.3, 1.95), (0, 2.3, 2.0))])
     shake(c, sw, sw + 10, 0.05)
 
-SHOTS = {i: globals()[f"L{i}"] for i in range(28)}
+
+# ------------------------------------------------------------------ spezzoni aggiunti
+def L28(N):  # Atterra in Francia, di testa.
+    reset(sky="#8fd3ff"); sun(); outdoor(ground="#8fd14f")
+    for (x, y) in [(-6, 10), (7, 12), (-12, 18)]: tree((x, y, 0), s=1.3)
+    cyl((1.6, 1.5, 1.6), 0.05, 3.2, "#bdc3c7", seg=6)
+    for k, c_ in enumerate(("#0055a4", "#ffffff", "#ef4135")):
+        box((1.85 + k * 0.32, 1.5, 2.8), (0.32, 0.04, 0.75), c_)
+    tc = technician((0, 0.5, 2.05), expr="scream")
+    tc.root.rotation_euler = (math.pi, 0, 0.3)
+    box((0, 0.5, 0.15), (1.4, 1.2, 0.3), "#7a5230", bevel=0.1)  # buca
+    for side in (0, 1):
+        keys(tc.legs[side], "rotation_euler", [(f, ((0.5 if (f // 4 + side) % 2 else -0.5), 0, 0)) for f in range(1, N + 1, 4)])
+    dust((0, 0.5, 0.3), 1, max(8, N // 2), n=10)
+    c, t = camera(32)
+    cam_move(c, t, [(1, N, (0.2, -4.0, 1.5), (0.1, -3.5, 1.6), (0.4, 0.8, 1.6), (0.4, 0.8, 1.7))])
+    shake(c, 1, 8, 0.08)
+
+def cat_head(loc, s=1.0, col="#f39c12"):
+    e = empty(loc, name="cat"); e.scale = (s, s, s)
+    ico((0, 0, 0), 0.35, col, e, sub=1, scale=(1.1, 1, 0.95))
+    for sx in (-1, 1):
+        cyl((sx * 0.22, 0, 0.3), 0.13, 0.25, col, e, seg=4, r2=0.0)
+        box((sx * 0.13, -0.32, 0.06), (0.06, 0.04, 0.1), "#1a1412", e)
+    ico((0, -0.34, -0.05), 0.04, "#e84393", e, sub=1)
+    return e
+
+def L29(N):  # Tua nonna scarica tremila gattini al secondo.
+    reset(); sun(); living_room(wall="#f8a5c2", floor_a="#fbe3d6", floor_b="#e9b8a0")
+    couch((0, 0.9, 0), color="#6c5ce7")
+    n = guy((0, 0.55, 0), shirt="#a29bfe", pants="#636e72", old=True, hairstyle="bob", hair="#dfe6e9", glasses=True, expr="laugh")
+    sit(n, 0.55)
+    hold_phone_front(n, 0)
+    rnd = random.Random(8)
+    for k in range(12):
+        ct = cat_head((0, 0, 0), s=0.7, col=rnd.choice(["#f39c12", "#2d3436", "#dfe6e9", "#e17055"]))
+        f0 = 1 + k * max(1, N // 14)
+        p1 = (rnd.choice([-1, 1]) * rnd.uniform(0.9, 2.3), rnd.uniform(-0.6, 0.8), rnd.uniform(2.4, 4.3))
+        keys(ct, "location", [(f0, (-0.3, -0.45, 0.95)), (f0 + 14, p1)])
+        keys(ct, "scale", [(f0 - 1, (0.01, 0.01, 0.01)), (f0, (0.2, 0.2, 0.2)), (f0 + 8, (0.75, 0.75, 0.75))])
+        keys(ct, "rotation_euler", [(f0, (0, 0, 0)), (f0 + 14, (0, rnd.uniform(-0.5, 0.5), rnd.uniform(-0.6, 0.6)))])
+    c, t = camera(32)
+    cam_move(c, t, [(1, N, (0, -4.2, 2.1), (0, -3.8, 2.3), (0, 0.5, 1.9), (0, 0.5, 2.3))])
+
+def L30(N):  # Ti compri uno yacht a forma di router.
+    reset(sky="#7fd3ff"); sun()
+    box((0, 0, -0.1), (300, 300, 0.2), "#1e90ff")
+    rnd = random.Random(2)
+    for k in range(40):
+        box((rnd.uniform(-20, 20), rnd.uniform(-5, 40), 0.02), (rnd.uniform(0.6, 1.6), 0.12, 0.03), "#d6f0ff")
+    for (x, y, z, s_) in [(-12, 60, 14, 3), (15, 70, 18, 4)]: cloud((x, y, z), s_)
+    y = empty((0, 2, 0), name="yacht")
+    box((0, 0, 0.45), (7.0, 2.6, 0.9), "#ffffff", y, bevel=0.3)
+    box((0, 0, 0.92), (7.2, 2.7, 0.08), "#c0392b", y)
+    r = router((0.2, 0.1, 0.95), y, s=5.0)
+    keys(y, "location", [(1, (-1.0, 2, 0)), (N, (1.0, 2, 0))], 'LINEAR')
+    wobble(y, "rotation_euler", 0, 1, N, 0.03, 30, base=0)
+    g = P((-2.2, -0.6, 0.95), expr="laugh"); g.root.parent = y; sunglasses(g)
+    pose_arm(g, 1, 1, rx=0.2, ry=-2.6)
+    wobble(g.arms[1], "rotation_euler", 1, 1, N, 0.3, 8, base=-2.6)
+    c, t = camera(28)
+    cam_move(c, t, [(1, N, (-2.2, -5.2, 2.6), (-1.4, -4.6, 2.5), (-0.6, 2, 1.8), (0.4, 2, 1.8))])
+
+def L31(N):  # Prima legge: vietato spegnere e riaccendere.
+    reset(); sun(rot=(0.8, 0.1, 0.3)); throne_room()
+    g = P((0, 0.9, 0), expr="angry", crown=True)
+    box((0, 0.2, 1.1), (0.7, 0.05, 1.0), "#c0392b", g.body)
+    pose_arm(g, 0, 1, rx=0.9, rz=0.45); pose_arm(g, 1, 1, rx=0.9, rz=-0.45)
+    sc_ = empty((0, 0.35, 1.0), name="scroll")
+    box((0, 0, 0), (0.55, 0.02, 0.4), "#fdf2d0", sc_)
+    for z in (0.21, -0.21): cyl((0, 0, z), 0.04, 0.62, "#c9a227", sc_, seg=8, rot=(0, math.pi / 2, 0))
+    sg = empty((1.6, 2.2, 2.2), name="sign")
+    box((0, 0, 0), (1.4, 0.1, 1.4), "#ffffff", sg, bevel=0.04)
+    arc((0, -0.07, -0.05), 0.35, 0.47, math.radians(115), math.radians(425), 0.04, "#2d3436", sg)
+    box((0, -0.08, 0.2), (0.11, 0.03, 0.45), "#2d3436", sg)
+    ring_ = arc((0, -0.1, 0), 0.58, 0.68, 0, 2 * math.pi, 0.04, "#e74c3c", sg, seg=24)
+    box((0, -0.11, 0), (1.25, 0.03, 0.1), "#e74c3c", sg, rot=(0, -0.8, 0))
+    talk_head(g, 1, N, 0.08, 6)
+    c, t = camera(32)
+    cam_move(c, t, [(1, N, (0.6, -2.6, 1.8), (0.5, -2.2, 1.85), (0.5, 1.2, 1.7), (0.6, 1.2, 1.8))])
+
+def L32(N):  # Il router lo mettono in un museo.
+    reset(); sun(rot=(0.9, 0.1, 0.3))
+    for i in range(-6, 7):
+        for j in range(-4, 5):
+            box((i, j - 0.5, -0.05), (1, 1, 0.1), "#ecf0f1" if (i + j) % 2 else "#bdc3c7")
+    box((0, 3.1, 2.5), (14, 0.2, 5), "#c8a77e")
+    for x in (-3.2, 3.2):
+        box((x, 2.98, 2.4), (1.6, 0.06, 1.2), "#c9a227"); box((x, 2.94, 2.4), (1.4, 0.06, 1.0), rnd_col := "#74b9ff" if x < 0 else "#55efc4")
+    box((0, 1.2, 0.6), (1.0, 1.0, 1.2), "#ffffff", bevel=0.03)
+    r = router((0, 1.2, 1.2), s=1.3)
+    for (x, z) in [(-0.6, 1.75), (0.6, 1.75)]: box((x, 1.2, z), (0.04, 1.2, 1.1), "#d0ecff")
+    box((0, 1.2, 2.3), (1.24, 1.24, 0.04), "#d0ecff"); box((0, 0.6, 1.75), (1.2, 0.04, 0.04), "#d0ecff")
+    for x in (-1.3, 1.3):
+        cyl((x, 0.2, 0.45), 0.05, 0.9, "#c9a227", seg=6); ico((x, 0.2, 0.95), 0.08, "#c9a227", sub=1)
+    box((0, 0.2, 0.8), (2.6, 0.06, 0.06), "#c0392b")
+    box((0, 0.55, 0.15), (0.7, 0.02, 0.25), "#2d3436")
+    point((0, 0.6, 3.2), energy=120, color="#fff3c4")
+    vs = [guy((-1.0, -0.4, 0), rotz=math.pi + 0.5, shirt="#e17055", hairstyle="bob", hair="#6d4c41", expr="shock"),
+          guy((1.1, -0.3, 0), rotz=math.pi - 0.4, shirt="#0984e3", glasses=True, expr="shock", old=True)]
+    c, t = camera(32)
+    cam_move(c, t, [(1, N, (0, -5.6, 2.3), (0, -4.8, 2.1), (0, 1.0, 1.3), (0, 1.0, 1.35))])
+
+SHOTS = {i: globals()[f"L{i}"] for i in range(33)}
 
 if __name__ == "__main__":
     i = int(sys.argv[1]); mode = sys.argv[2] if len(sys.argv) > 2 else "still"
