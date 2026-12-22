@@ -273,6 +273,7 @@ def music(dur):
         b += 1; t += beat
     return x[:n]
 
+STEMS = {}
 def build_audio(path, t0=0.0, t1=None):
     dur = TOTAL / FPS
     mix = np.zeros(int(dur * SR) + SR)
@@ -301,7 +302,14 @@ def build_audio(path, t0=0.0, t1=None):
     # ducking leggero sotto la voce
     envv = np.convolve(np.abs(voice), np.ones(2205) / 2205, mode="same")
     duck = 1 - 0.45 * np.clip(envv / (envv.max() * 0.25 + 1e-9), 0, 1)
-    mix = voice * 0.95 + mus * 0.16 * duck + fx * 0.8
+    wm = np.zeros(len(voice)); wg = np.ones(len(voice))  # voce sempre davanti: parole livellate, sottofondo giù parola per parola
+    ref = np.median([np.sqrt((voice[int((q['start']+x)*SR):int((q['start']+y)*SR)]**2).mean()) for q in tl for _, x, y in q['words']])
+    for q in tl:
+        for _, x, y in q['words']:
+            a0, b0_ = int((q['start']+x)*SR), int((q['start']+y)*SR)
+            wm[max(0, a0-2000):b0_+2000] = 1; wg[a0:b0_] = np.clip(ref/(np.sqrt((voice[a0:b0_]**2).mean())+1e-9), 1, 2.6)
+    ker = np.ones(1764)/1764; wm = np.convolve(wm, ker, 'same'); wg = np.convolve(wg, ker, 'same')
+    vv = np.tanh(voice * wg * 2.2) / np.tanh(2.2); pres = np.maximum(wm, np.clip(envv / (envv.max() * 0.12 + 1e-9), 0, 1)); mix = vv * 1.0 + mus * 0.13 * (1 - 0.6 * pres) + fx * 0.6 * (1 - 0.8 * pres); STEMS.update(v=vv, b=mix - vv)
     mix = mix[:int(dur * SR)]
     try:
         import pyloudnorm as pyln
