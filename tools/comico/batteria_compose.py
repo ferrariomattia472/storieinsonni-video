@@ -18,7 +18,7 @@ if len(sys.argv) > 2: ONLY = [int(x) for x in sys.argv[2].split(",")]
 # ------------------------------------------------------------- onomatopee: (riga, da secondo, testo, colore)
 YEL, RED, CYA, WHT, GRN = "#ffd400", "#ff3b3b", "#3fe0ff", "#ffffff", "#5cff7a"
 ONO = [
-    (0, 0.0, "BATTERIA SCARICA", RED), (0, "BEEP", "#@%&!!", RED), (1, 0.3, "DOV'È?!", YEL), (2, 0.4, "MODELLO 2003", WHT), (3, None, "FWOOSH!", RED),
+    (0, 0.0, "BATTERIA SCARICA", RED), (0, "BEEP", "PORCO DIO!!", RED), (1, 0.3, "DOV'È?!", YEL), (2, 0.4, "MODELLO 2003", WHT), (3, None, "FWOOSH!", RED),
     (4, 0.0, "CORRI!", YEL), (5, 0.3, "3 TELEFONI?!", CYA), (6, None, "100?!", RED), (7, None, "STRAPP!", YEL),
     (8, 0.0, "AAAAH!", RED), (9, None, "CRASH!", RED), (10, None, "BLACKOUT!", WHT), (11, 0.0, "+1%", GRN),
     (12, None, "BZZZZT!", CYA), (13, 0.2, "TUTTO SPENTO", WHT), (14, 0.0, "ALT!", RED), (15, 0.0, "SPLASH SPLASH", CYA),
@@ -29,7 +29,8 @@ ONO = [
 ]
 def _beep_t():  # inizio della parola censurata nella prima battuta
     for w, a, b in TL[0]["words"]:
-        if w.startswith("Dio"): return a, b
+        if w.startswith("Porco"): p0 = a
+        if w.startswith("Dio"): return p0, b
     return None
 BEEP = _beep_t()
 ONO = [(i, (BEEP[0] if t0 == "BEEP" else t0), txt, c) for (i, t0, txt, c) in ONO if t0 != "BEEP" or BEEP]
@@ -43,7 +44,6 @@ EVT = {3: ev(3, 0.48), 6: ev(6, 0.55), 7: ev(7, 0.3), 9: ev(9, 0.28) + 0.25, 10:
 # ------------------------------------------------------------- sottotitoli a blocchi
 def chunks(line):
     words = line["text"].replace("«", "").replace("»", "").split()
-    words = ["D***!" if w.startswith("Dio") else w for w in words]
     ww = line["words"]
     if len(ww) == len(words):
         times = [w[1] for w in ww]
@@ -249,10 +249,10 @@ def build_audio(path, t0=0.0, t1=None):
             a = librosa.resample(a, orig_sr=sr, target_sr=SR)
             s = int(o["start"] * SR); voice[s:s + len(a)] += a
     voice /= np.abs(voice).max() + 1e-9
-    if BEEP:  # censura: la parola viene coperta da un bip
-        b0 = int((TL[0]["start"] + BEEP[0] - 0.03) * SR); b1 = int((TL[0]["start"] + BEEP[1] + 0.06) * SR)
-        tt = np.arange(b1 - b0) / SR; env = np.minimum(1, np.minimum(tt, tt[::-1]) / 0.005)
-        voice[b0:b1] = 0.55 * np.sin(2 * np.pi * 1000 * tt) * env
+    if BEEP:  # la bestemmia della prima battuta: più forte del resto
+        b0 = int((TL[0]["start"] + BEEP[0] - 0.03) * SR); b1 = int((TL[0]["start"] + BEEP[1] + 0.12) * SR)
+        g = np.ones(b1 - b0) * 1.8; r = int(0.02 * SR); g[:r] = np.linspace(1, 1.8, r); g[-r:] = np.linspace(1.8, 1, r)
+        voice[b0:b1] = np.tanh(voice[b0:b1] * g * 1.5) / np.tanh(1.5)
     fx = np.zeros_like(mix)
     for (i, t, name) in SFX:
         s = int((TL[i]["start"] + t) * SR); x = sfx(name); fx[s:s + len(x)] += x[:len(fx) - s]
