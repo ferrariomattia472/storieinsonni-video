@@ -40,5 +40,5 @@ Video stupidi a escalation assurda, in seconda persona ("tu"), stile 3D low-poly
 
 ### Regole di ritmo e audio (22/12/2026)
 - Apertura: primo piano e azione già in corso dal fotogramma 1, un taglio circa ogni secondo (modelli: `batteria_hook.py`, `vicino_hook.py`; montaggio con `mont.py`, che parte dal video già pubblicato in `video/` prima della sostituzione, vedi storia git).
-- NON accelerare il video finito: l'utente ha detto che la voce diventa troppo veloce. Velocità 1.0.
+- NON accelerare il video finito: l'utente ha detto che la voce diventa troppo veloce. Anche la voce originale (speed 1.12-1.15, 18-20 lettere/s) è troppo veloce per lui: obiettivo 14-15 lettere/s, pausa di circa 0,3 s prima della battuta, esclamazioni con intonazione vera. Per i nuovi episodi genera la voce già più lenta (speed circa 0.9) e scrivi copioni più corti; `ritmo.py` corregge una voce già fatta.
 - Voce sempre davanti: il montaggio livella le parole e abbassa musica ed effetti parola per parola (build_audio nei due compose).

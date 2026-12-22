@@ -309,7 +309,7 @@ def build_audio(path, t0=0.0, t1=None):
             a0, b0_ = int((q['start']+x)*SR), int((q['start']+y)*SR)
             wm[max(0, a0-2000):b0_+2000] = 1; wg[a0:b0_] = np.clip(ref/(np.sqrt((voice[a0:b0_]**2).mean())+1e-9), 1, 2.6)
     ker = np.ones(1764)/1764; wm = np.convolve(wm, ker, 'same'); wg = np.convolve(wg, ker, 'same')
-    vv = np.tanh(voice * wg * 2.2) / np.tanh(2.2); pres = np.maximum(wm, np.clip(envv / (envv.max() * 0.12 + 1e-9), 0, 1)); mix = vv * 1.0 + mus * 0.13 * (1 - 0.6 * pres) + fx * 0.6 * (1 - 0.8 * pres); STEMS.update(v=vv, b=mix - vv)
+    vv = np.tanh(voice * wg * 1.6) / np.tanh(1.6); pres = np.maximum(wm, np.clip(envv / (envv.max() * 0.12 + 1e-9), 0, 1)); mix = vv * 1.0 + mus * 0.13 * (1 - 0.6 * pres) + fx * 0.6 * (1 - 0.8 * pres); STEMS.update(v=vv, b=mix - vv)
     mix = mix[:int(dur * SR)]
     try:
         import pyloudnorm as pyln
