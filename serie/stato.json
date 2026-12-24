@@ -1,81 +1,91 @@
 {
- "serie": "3:17",
- "episodi_totali": 5,
- "pubblicati": [
-  1,
-  2,
-  3,
-  4,
-  5
- ],
- "pronto_da_pubblicare": null,
- "link_pubblicati": {
-  "2": {
-   "youtube": "https://www.youtube.com/watch?v=Yu2-VNaFTEc",
-   "instagram_media_id": "17956378710049154",
-   "data": "2026-12-18"
+  "serie": "3:17",
+  "episodi_totali": 5,
+  "pubblicati": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "pronto_da_pubblicare": null,
+  "link_pubblicati": {
+    "2": {
+      "youtube": "https://www.youtube.com/watch?v=Yu2-VNaFTEc",
+      "instagram_media_id": "17956378710049154",
+      "data": "2026-12-18"
+    },
+    "3": {
+      "youtube": "https://www.youtube.com/watch?v=RNtjWLr3wBg",
+      "instagram_media_id": "18109180304455866",
+      "data": "2026-12-19"
+    },
+    "4": {
+      "youtube": "https://www.youtube.com/watch?v=xsNIfaBnfKA",
+      "instagram_media_id": "18079150928783814",
+      "data": "2026-12-20"
+    },
+    "5": {
+      "youtube": "https://www.youtube.com/watch?v=FKnlhcZ0M7o",
+      "instagram_media_id": "17989773861130294",
+      "data": "2026-12-21"
+    }
   },
-  "3": {
-   "youtube": "https://www.youtube.com/watch?v=RNtjWLr3wBg",
-   "instagram_media_id": "18109180304455866",
-   "data": "2026-12-19"
+  "ultimo_pubblicato": {
+    "episodio": 5,
+    "file": "video/ep05_317_parte5.mp4",
+    "titolo_youtube": "Non rispondere alle 3:17 😱 (3:17 – Parte 5, FINALE)",
+    "descrizione_youtube": "Non rispondere alle 3:17 😱 Parte 5 di \"3:17\": il finale.\nÈ l'ultima parte: guarda la serie dall'inizio e segui il canale per la prossima storia.\n\n#storie #storiedipaura #horror #creepy #shorts",
+    "didascalia_instagram_tiktok": "Non rispondere alle 3:17 😱 Parte 5 di \"3:17\": il finale.\n\n#storie #storiedipaura #horror #creepy #perte"
   },
-  "4": {
-   "youtube": "https://www.youtube.com/watch?v=xsNIfaBnfKA",
-   "instagram_media_id": "18079150928783814",
-   "data": "2026-12-20"
-  },
-  "5": {
-   "youtube": "https://www.youtube.com/watch?v=FKnlhcZ0M7o",
-   "instagram_media_id": "17989773861130294",
-   "data": "2026-12-21"
+  "serie_conclusa": true,
+  "comico": {
+    "video": [
+      {
+        "n": 1,
+        "file": "video/comico01_wifi.mp4",
+        "titolo_youtube": "Il Wi-Fi non va… 😤📶",
+        "descrizione_youtube": "Il Wi-Fi non va. Spegni e riaccendi. Niente. E da lì va tutto a puttane… 😂\nSegui @storieinsonni per altre storie assurde.\n\n#shorts #comico #divertente #wifi #animazione #perte",
+        "didascalia_instagram_tiktok": "Quando il Wi-Fi non va… 😤📶 Tagga quello che riavvia sempre il router 😂\n\n#wifi #comico #divertente #animazione #perte #fyp",
+        "pubblicato": true,
+        "durata_s": 62,
+        "instagram": "https://www.instagram.com/reel/DhQKr_TyAum/",
+        "youtube": "https://www.youtube.com/watch?v=rdCs5DwLjkA"
+      },
+      {
+        "n": 2,
+        "file": "video/comico02_batteria.mp4",
+        "titolo_youtube": "Batteria all'1%… 🔋😱",
+        "descrizione_youtube": "Hai il telefono all'uno per cento. Il caricabatterie è sparito. E da lì va tutto a puttane… 😂\nSegui @storieinsonni per altre storie assurde.\n\n#shorts #comico #divertente #batteria #animazione #perte",
+        "didascalia_instagram_tiktok": "Quando il telefono è all'1%… 🔋😱 Tagga chi gira sempre col telefono scarico 😂\n\n#batteria #comico #divertente #animazione #perte #fyp",
+        "pubblicato": true,
+        "durata_s": 68,
+        "pubblicazione": "2026-12-23 14:30 (Instagram e YouTube)",
+        "instagram": "https://www.instagram.com/reel/DhSvaN1ATwN/",
+        "youtube": "https://www.youtube.com/watch?v=n_Qa1FR9QWc"
+      },
+      {
+        "n": 3,
+        "file": "video/comico03_vicino.mp4",
+        "titolo_youtube": "Il vicino che trapana alle 7 di domenica… 🔨😡",
+        "descrizione_youtube": "Domenica, sette del mattino. Il vicino trapana. E da lì va tutto a puttane… 😂\nSegui @storieinsonni per altre storie assurde.\n\n#shorts #comico #divertente #vicino #trapano #animazione #perte",
+        "didascalia_instagram_tiktok": "Quando il vicino trapana alle 7 di domenica… 🔨😡 Tagga il tuo vicino 😂\n\n#vicino #trapano #comico #divertente #animazione #perte #fyp",
+        "pubblicato": true,
+        "durata_s": 73,
+        "pubblicazione": "2026-12-24 14:30 (Instagram e YouTube)",
+        "instagram": "https://www.instagram.com/reel/DhVUKg9ilIC/",
+        "youtube": "https://www.youtube.com/watch?v=w1CIA9b-Kz4"
+      },
+      {
+        "n": 4,
+        "file": "video/comico04_natale.mp4",
+        "titolo_youtube": "Il pranzo di Natale con la nonna… 🎄😱",
+        "descrizione_youtube": "Pranzo di Natale. La nonna ti riempie il piatto. E da lì finisci al Polo Nord… 😂\nSegui @storieinsonni per altre storie assurde.\n\n#shorts #natale #nonna #comico #divertente #animazione #perte",
+        "didascalia_instagram_tiktok": "Quando la nonna a Natale dice «mangia»… 🎄🍝 Tagga chi esce rotolando dal pranzo 😂\n\n#natale #nonna #comico #divertente #animazione #perte #fyp",
+        "pubblicato": false,
+        "durata_s": 64,
+        "pubblicazione": "2026-12-25 14:30 (Instagram e YouTube)"
+      }
+    ]
   }
- },
- "ultimo_pubblicato": {
-  "episodio": 5,
-  "file": "video/ep05_317_parte5.mp4",
-  "titolo_youtube": "Non rispondere alle 3:17 😱 (3:17 – Parte 5, FINALE)",
-  "descrizione_youtube": "Non rispondere alle 3:17 😱 Parte 5 di \"3:17\": il finale.\nÈ l'ultima parte: guarda la serie dall'inizio e segui il canale per la prossima storia.\n\n#storie #storiedipaura #horror #creepy #shorts",
-  "didascalia_instagram_tiktok": "Non rispondere alle 3:17 😱 Parte 5 di \"3:17\": il finale.\n\n#storie #storiedipaura #horror #creepy #perte"
- },
- "serie_conclusa": true,
- "comico": {
-  "video": [
-   {
-    "n": 1,
-    "file": "video/comico01_wifi.mp4",
-    "titolo_youtube": "Il Wi-Fi non va… 😤📶",
-    "descrizione_youtube": "Il Wi-Fi non va. Spegni e riaccendi. Niente. E da lì va tutto a puttane… 😂\nSegui @storieinsonni per altre storie assurde.\n\n#shorts #comico #divertente #wifi #animazione #perte",
-    "didascalia_instagram_tiktok": "Quando il Wi-Fi non va… 😤📶 Tagga quello che riavvia sempre il router 😂\n\n#wifi #comico #divertente #animazione #perte #fyp",
-    "pubblicato": true,
-    "durata_s": 62,
-    "instagram": "https://www.instagram.com/reel/DhQKr_TyAum/",
-    "youtube": "https://www.youtube.com/watch?v=rdCs5DwLjkA"
-   },
-   {
-    "n": 2,
-    "file": "video/comico02_batteria.mp4",
-    "titolo_youtube": "Batteria all'1%… 🔋😱",
-    "descrizione_youtube": "Hai il telefono all'uno per cento. Il caricabatterie è sparito. E da lì va tutto a puttane… 😂\nSegui @storieinsonni per altre storie assurde.\n\n#shorts #comico #divertente #batteria #animazione #perte",
-    "didascalia_instagram_tiktok": "Quando il telefono è all'1%… 🔋😱 Tagga chi gira sempre col telefono scarico 😂\n\n#batteria #comico #divertente #animazione #perte #fyp",
-    "pubblicato": true,
-    "durata_s": 68,
-    "pubblicazione": "2026-12-23 14:30 (Instagram e YouTube)",
-    "instagram": "https://www.instagram.com/reel/DhSvaN1ATwN/",
-    "youtube": "https://www.youtube.com/watch?v=n_Qa1FR9QWc"
-   },
-   {
-    "n": 3,
-    "file": "video/comico03_vicino.mp4",
-    "titolo_youtube": "Il vicino che trapana alle 7 di domenica… 🔨😡",
-    "descrizione_youtube": "Domenica, sette del mattino. Il vicino trapana. E da lì va tutto a puttane… 😂\nSegui @storieinsonni per altre storie assurde.\n\n#shorts #comico #divertente #vicino #trapano #animazione #perte",
-    "didascalia_instagram_tiktok": "Quando il vicino trapana alle 7 di domenica… 🔨😡 Tagga il tuo vicino 😂\n\n#vicino #trapano #comico #divertente #animazione #perte #fyp",
-    "pubblicato": true,
-    "durata_s": 73,
-    "pubblicazione": "2026-12-24 14:30 (Instagram e YouTube)",
-    "instagram": "https://www.instagram.com/reel/DhVUKg9ilIC/",
-    "youtube": "https://www.youtube.com/watch?v=w1CIA9b-Kz4"
-   }
-  ]
- }
 }
