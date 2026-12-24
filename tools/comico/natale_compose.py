@@ -24,7 +24,7 @@ ONO = [
     (0, 0.0, "PRANZO DI NATALE", RED), (0, "BEEP", "PORCO DIO!!", RED), (1, wt(1, "mangia"), "MANGIA!", RED),
     (2, wt(2, "cintura"), "SBANG!", YEL), (2, wt(2, "secondo"), "IL SECONDO!", YEL), (3, wt(3, "vede"), "BECCATO!", RED),
     (4, 0.0, "DOPPIA PORZIONE", YEL), (4, wt(4, "Cazzo"), "NOOO!", RED),
-    (7, wt(7, "finestra"), "CRASH!", CYA), (7, wt(7, "nevica"), "BRRR...", WHT), (8, wt(8, "slitta"), "HOP!", YEL),
+    (20, 0.0, "PORCO DIO!!", RED), (20, wt(20, "NON"), "NON CE L'HO!", RED), (7, wt(7, "finestra"), "CRASH!", CYA), (7, wt(7, "nevica"), "BRRR...", WHT), (8, wt(8, "slitta"), "HOP!", YEL),
     (9, wt(9, "decolla"), "WHOOSH!", CYA), (9, wt(9, "fissa"), "...", WHT), (10, wt(10, "biscotto"), "BISCOTTO?", YEL),
     (10, wt(10, "vaffanculo"), "SBAM!", RED), (11, wt(11, "Precipitate"), "AAAAAH!", RED), (12, 0.0, "BOOM!", YEL),
     (12, wt(12, "Silenzio"), "SILENZIO...", WHT), (13, 0.0, "HEY HO!", GRN), (14, wt(14, "lasagne"), "LASAGNE!", YEL),
@@ -237,7 +237,7 @@ SFX = [  # (riga, secondo relativo, nome)
     (1, wt(1, "mangia"), "swish"), (2, wt(2, "cintura"), "zap"), (2, wt(2, "cintura") + 0.1, "swish"),
     (2, wt(2, "secondo") - 0.4, "fanfare"), (3, wt(3, "vaso") - 0.3, "swish"), (3, wt(3, "vaso") + 0.25, "thud"),
     (3, wt(3, "vede"), "error"), (4, 0.1, "whoosh"), (4, wt(4, "Cazzo") - 0.2, "boom"), (4, wt(4, "Cazzo") - 0.15, "crack"),
-    (5, wt(5, "laurei"), "ding"), (6, wt(6, "ragazza"), "ding"), (7, 0.0, "whoosh"), (7, wt(7, "finestra"), "crack"),
+    (5, wt(5, "laurei"), "ding"), (20, 0.0, "boom"), (20, wt(20, "NON") - 0.1, "thud"), (20, wt(20, "NON") - 0.05, "crack"), (6, wt(6, "ragazza"), "ding"), (7, 0.0, "whoosh"), (7, wt(7, "finestra"), "crack"),
     (7, wt(7, "finestra") + 0.7, "thud"), (8, 0.0, "jingle"), (8, wt(8, "slitta") - 0.2, "whoosh"), (8, wt(8, "slitta") + 0.4, "thud"),
     (9, wt(9, "decolla"), "jingle"), (9, wt(9, "decolla"), "whoosh"), (9, wt(9, "fissa"), "scratch"),
     (10, wt(10, "biscotto"), "ding"), (10, wt(10, "vaffanculo"), "thud"), (10, wt(10, "vaffanculo") + 0.05, "whoosh"),
@@ -302,8 +302,9 @@ def build_audio(path, t0=0.0, t1=None):
             a = librosa.resample(a, orig_sr=sr, target_sr=SR)
             s = int(o["start"] * SR); voice[s:s + len(a)] += a
     voice /= np.abs(voice).max() + 1e-9
-    if BEEP:  # la bestemmia della prima battuta: più forte del resto
-        b0 = int((TL[0]["start"] + BEEP[0] - 0.03) * SR); b1 = int((TL[0]["start"] + BEEP[1] + 0.12) * SR)
+    for (bi, bt) in ((0, BEEP), (20, (TL[20]["words"][0][1], TL[20]["words"][1][2]))):  # le bestemmie: più forti del resto
+        if not bt: continue
+        b0 = int((TL[bi]["start"] + bt[0] - 0.03) * SR); b1 = int((TL[bi]["start"] + bt[1] + 0.12) * SR)
         g = np.ones(b1 - b0) * 1.8; r = int(0.02 * SR); g[:r] = np.linspace(1, 1.8, r); g[-r:] = np.linspace(1.8, 1, r)
         voice[b0:b1] = np.tanh(voice[b0:b1] * g * 1.5) / np.tanh(1.5)
     fx = np.zeros_like(mix)

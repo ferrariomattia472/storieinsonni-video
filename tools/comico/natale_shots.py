@@ -575,7 +575,7 @@ def splash(center, f0, f1, n=14, seed=4, r=1.2):
 # ------------------------------------------------------------------ righe
 
 # ------------------------------------------------------------------ tempi delle parole (dalla voce)
-_TLJ = json.load(open(f"{BASE}/timeline.json"))["shots"]
+_TLJ = {o["i"]: o for o in json.load(open(f"{BASE}/timeline.json"))["shots"]}
 CUR = [0]
 def W(prefix, k=0, end=False):
     """fotogramma (1-based, relativo allo shot corrente) della k-esima parola che inizia con prefix"""
@@ -1298,7 +1298,35 @@ def L19(N):  # Pranzo di Santo Stefano. La nonna ti riempie il piatto.
     cam_move(c, t, [(1, ks + 4, (-1.4, 0.4, 3.0), (-1.3, 0.6, 2.9), (-1.2, 2.95, 2.75), (-1.2, 2.95, 2.75)),   # calendario
                     (ks + 5, N, (0.3, -3.0, 2.4), (0.2, -2.0, 2.2), (0, 1.5, 1.4), (0, 1.8, 1.7))])
 
-SHOTS = {i: globals()[f"L{i}"] for i in range(20)}
+
+def L20(N):  # Porco Dio! Vi ho già detto che la ragazza non ce l'ho!
+    reset(sky="#ffe7c2"); sun(color="#fff1d6")
+    D = dining(p_expr="angry", nonna=False); g, z, a = D["p"], D["zio"], D["zia"]
+    kv = W("Vi"); kr = W("ragazza"); kn = W("NON")
+    # ti alzi di scatto
+    keys(g.body, "location", [(1, tuple(g.body.location)), (4, (0, 0, 0.0))])
+    for l in g.legs: keys(l, "rotation_euler", [(1, tuple(l.rotation_euler)), (4, (0, 0, 0))])
+    set_expr(g, "scream", 2); arms_up(g, 5, 2.5)
+    pose_arm(g, 1, kv - 2, rx=0.2, ry=-2.5); pose_arm(g, 1, kv + 3, rx=1.6, rz=0.9)   # dito puntato sugli zii
+    pose_arm(g, 0, kv - 2, rx=0.2, ry=2.5); pose_arm(g, 0, kv + 3, rx=0.3, ry=0.4)
+    set_expr(g, "angry", kv)
+    # pugni sul tavolo su NON CE L'HO
+    pose_arm(g, 0, kn - 3, rx=2.6, rz=0); pose_arm(g, 1, kn - 3, rx=2.6, rz=0)
+    pose_arm(g, 0, kn + 1, rx=1.0, rz=0); pose_arm(g, 1, kn + 1, rx=1.0, rz=0)
+    set_expr(g, "scream", kn)
+    pile = food_pile((0, 1.35, 0.83))
+    keys(pile, "location", [(kn, (0, 1.35, 0.83)), (kn + 5, (0, 1.2, 1.6)), (kn + 11, (0, 1.35, 0.83))])
+    for q in (z, a):
+        set_expr(q, "shock", 6)
+        keys(q.root, "scale", [(5, (1, 1, 1)), (12, (0.85, 0.85, 0.85))])
+    sweat(z, 8, N); sweat(a, 8, N, seed=3)
+    c, t = camera(32)
+    cam_move(c, t, [(1, kv - 1, (0.0, -0.3, 2.45), (0.0, -0.05, 2.55), (0, 2.05, 2.2), (0, 2.05, 2.3)),     # urlo in faccia
+                    (kv, kn - 1, (1.0, -3.1, 2.4), (1.2, -2.8, 2.5), (1.2, 1.9, 1.7), (1.3, 1.9, 1.7)),     # tutta la tavola
+                    (kn, N, (0.0, -0.1, 2.4), (0.0, 0.25, 2.45), (0, 2.05, 2.2), (0, 2.05, 2.25))])  # di nuovo in faccia
+    shake(c, 1, kv - 1, 0.1); shake(c, kn, N, 0.12)
+
+SHOTS = {i: globals()[f"L{i}"] for i in range(21)}
 
 
 if __name__ == "__main__":
